@@ -49,7 +49,7 @@ String apiKey = "my-secret-key";
 String token = "abc123";
 ```
 
-The rule traverses `VariableDeclarator` nodes and checks whether the variable name contains suspicious keywords such as `password`, `secret`, `key`, `token`, or `credential`. It then checks whether the variable is initialized with a string literal.
+The rule traverses `VariableDeclarator` nodes and checks whether the variable name contains suspicious keywords such as `password`, `secret`, `key`, `token`, `credential`, or `pass`. It then checks whether the variable is initialized with a string literal longer than three characters.
 
 **Limitation:** This is heuristic name-based detection. It can produce false positives when a variable name looks suspicious but does not contain a real secret, and false negatives when secrets use unexpected variable names or are constructed dynamically.
 
@@ -101,18 +101,17 @@ The directory scanner recursively searches for `.java` files and applies all con
 Example:
 
 ```text
-=== SecureScan Results ===
-
+== SecureScan Results ==
+testdata/vulnerable/HardcodedSecret.java:2 [HIGH] Possible hardcoded secret in variable: password
+testdata/vulnerable/SqlInjectionExample.java:8 [HIGH] Possible SQL injection: SQL query is built using string concatenation
 testdata/vulnerable/WeakCrypto.java:8 [HIGH] Weak cryptography algorithm: MD5
-testdata/vulnerable/WeakCrypto.java:17 [HIGH] Weak cryptography algorithm: SHA-1
-testdata/vulnerable/HardcodedSecret.java:3 [HIGH] Possible hardcoded secret in variable: password
-testdata/vulnerable/SqlInjectionExample.java:10 [HIGH] Possible SQL injection: SQL query is built using string concatenation
+testdata/vulnerable/WeakCrypto.java:16 [HIGH] Weak cryptography algorithm: SHA-1
 ```
 
 A safe directory with no detected issues produces:
 
 ```text
-=== SecureScan Results ===
+== SecureScan Results ==
 No security issues found.
 ```
 
